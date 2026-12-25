@@ -64,7 +64,7 @@ def run_all() -> pd.DataFrame:
             result = conn.exec_driver_sql(item.sql.replace("%", "%%"))
             frame = pd.DataFrame(result.fetchall(), columns=list(result.keys()))
             seconds = time.perf_counter() - started
-            frame.to_csv(out / f"{item.name}.csv", index=False)
+            frame.to_csv(out / f"{item.name}.csv", index=False, lineterminator="\n")
             timings.append({"analysis": item.name, "rows": len(frame), "seconds": seconds})
             sections.append(
                 f"## {item.name}\n\n**{item.question}**\n\n"
