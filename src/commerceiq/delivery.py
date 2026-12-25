@@ -18,7 +18,7 @@ WITH main_item AS (
     ORDER BY i.order_id, i.price DESC, i.order_item_id
 )
 SELECT
-    o.review_score, o.is_late::int AS is_late, o.delay_days, o.delivery_days::float AS delivery_days,
+    o.review_score, o.is_late::int AS is_late,
     o.item_value::float AS item_value, o.freight_value::float AS freight_value, o.item_count,
     o.customer_state AS state, m.category, to_char(o.purchased_at, 'YYYY-MM') AS month
 FROM marketplace.fact_orders AS o
