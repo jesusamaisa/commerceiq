@@ -118,7 +118,7 @@ def candidate_models() -> dict[str, BaseEstimator]:
         SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True),
         FunctionTransformer(np.log1p),
         StandardScaler(),
-        LogisticRegression(C=0.1, max_iter=2000),
+        LogisticRegression(alpha=10.0, max_iter=2000),
     )
     forest = make_pipeline(
         SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True),
