@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: retail_fact_lines
+    description: Product sales and cancellations. `is_reversed` marks sales cancelled in full later.
+    columns:
+      - name: invoice
+        data_tests: [not_null]
+      - name: line_type
+        data_tests:
+          - accepted_values:
+              arguments: {values: [sale, cancellation]}
+
+  - name: retail_fact_orders
+    description: One row per invoice, net of reversed lines.
+    columns:
+      - name: invoice
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('retail_dim_customers'), field: customer_id}
+
+  - name: retail_dim_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: retail_dim_products
+    columns:
+      - name: stock_code
+        data_tests: [unique, not_null]
