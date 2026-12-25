@@ -1,0 +1,6 @@
+payment_type,orders,paid,paid_share_pct,mean_installments
+credit_card,76505,12542084.19,78.3,3.5
+boleto,19784,2869361.27,17.9,
+voucher,3866,379436.87,2.4,
+debit_card,1528,217989.79,1.4,
+not_defined,3,0.00,0.0,
