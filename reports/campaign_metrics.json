@@ -1,0 +1,93 @@
+{
+  "assumptions": {
+    "contact_cost": 2.0,
+    "margin": 0.3,
+    "discount": 0.1,
+    "save_rate": 0.1,
+    "redemption_rate": 0.5
+  },
+  "customers": 2764,
+  "contacted_when_expected_profit_positive": 0,
+  "planned_profit": 0.0,
+  "realised_profit": 0.0,
+  "top_10pct": {
+    "highest_risk": -518.4690499999999,
+    "highest_expected_profit": -554.1761,
+    "random": -7069.767849638206
+  },
+  "contact_everyone": -70800.1389,
+  "sensitivity": [
+    {
+      "save_rate": 0.05,
+      "discount": 0.05,
+      "profit_top_10pct_by_risk": -490.9559999999999,
+      "profit_top_10pct_by_expected_profit": -504.7661875000001,
+      "profit_contact_everyone": -37402.90275,
+      "best_share": 0.01,
+      "best_profit": -42.0653125
+    },
+    {
+      "save_rate": 0.05,
+      "discount": 0.1,
+      "profit_top_10pct_by_risk": -695.5831500000002,
+      "profit_top_10pct_by_expected_profit": -630.2608499999999,
+      "profit_contact_everyone": -73844.8057,
+      "best_share": 0.01,
+      "best_profit": -55.21330000000001
+    },
+    {
+      "save_rate": 0.1,
+      "discount": 0.05,
+      "profit_top_10pct_by_risk": -269.5633750000001,
+      "profit_top_10pct_by_expected_profit": 28.067875000000086,
+      "profit_contact_everyone": -33597.06925,
+      "best_share": 0.04,
+      "best_profit": 183.70050000000006
+    },
+    {
+      "save_rate": 0.1,
+      "discount": 0.1,
+      "profit_top_10pct_by_risk": -518.4690499999999,
+      "profit_top_10pct_by_expected_profit": -554.1761,
+      "profit_contact_everyone": -70800.1389,
+      "best_share": 0.01,
+      "best_profit": -39.25975
+    },
+    {
+      "save_rate": 0.2,
+      "discount": 0.05,
+      "profit_top_10pct_by_risk": 173.22187500000007,
+      "profit_top_10pct_by_expected_profit": 3318.5583749999964,
+      "profit_contact_everyone": -25985.40225,
+      "best_share": 0.31,
+      "best_profit": 3489.205624999994
+    },
+    {
+      "save_rate": 0.2,
+      "discount": 0.1,
+      "profit_top_10pct_by_risk": -164.24085,
+      "profit_top_10pct_by_expected_profit": 186.9566999999999,
+      "profit_contact_everyone": -64710.80530000001,
+      "best_share": 0.060000000000000005,
+      "best_profit": 330.7440499999998
+    },
+    {
+      "save_rate": 0.3,
+      "discount": 0.05,
+      "profit_top_10pct_by_risk": 616.0071250000001,
+      "profit_top_10pct_by_expected_profit": 5598.295374999999,
+      "profit_contact_everyone": -18373.735250000005,
+      "best_share": 0.6,
+      "best_profit": 8008.94812500001
+    },
+    {
+      "save_rate": 0.3,
+      "discount": 0.1,
+      "profit_top_10pct_by_risk": 189.98734999999985,
+      "profit_top_10pct_by_expected_profit": 1013.9349999999993,
+      "profit_contact_everyone": -58621.47170000001,
+      "best_share": 0.12,
+      "best_profit": 1052.4064999999987
+    }
+  ]
+}
