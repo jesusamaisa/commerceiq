@@ -2,19 +2,19 @@
   "orders": 95830,
   "late_orders": 6382,
   "score_effect_raw": {
-    "estimate": -2.019642021257428,
-    "ci_low": -2.0589129492964173,
-    "ci_high": -1.9803710932184386
+    "estimate": -2.019642,
+    "ci_low": -2.058913,
+    "ci_high": -1.980371
   },
   "score_effect_adjusted": {
-    "estimate": -1.9613854824584755,
-    "ci_low": -2.001453460853114,
-    "ci_high": -1.921317504063837
+    "estimate": -1.961385,
+    "ci_low": -2.001453,
+    "ci_high": -1.921318
   },
   "return_rate_difference": {
-    "effect": -0.003519382904717906,
-    "ci_low": -0.008677749009724865,
-    "ci_high": 0.001638983200289052,
-    "p_value": 0.20540526485424648
+    "effect": -0.003519,
+    "ci_low": -0.008678,
+    "ci_high": 0.001639,
+    "p_value": 0.205405
   }
 }

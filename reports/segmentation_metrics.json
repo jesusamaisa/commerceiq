@@ -1,54 +1,54 @@
 {
   "customers": 2764,
   "kmeans_silhouette_by_k": {
-    "2": 0.38916425138348104,
-    "3": 0.32404197393725503,
-    "4": 0.3477842486072648,
-    "5": 0.3063753266888686,
-    "6": 0.3079566503360746,
-    "7": 0.27896505082733725,
-    "8": 0.2838411063359065
+    "2": 0.389164,
+    "3": 0.324042,
+    "4": 0.347784,
+    "5": 0.306375,
+    "6": 0.307957,
+    "7": 0.278965,
+    "8": 0.283841
   },
   "comparison": [
     {
       "method": "rfm_rule",
       "groups": 6,
       "unassigned_pct": 0.0,
-      "silhouette": 0.15733102448428996,
+      "silhouette": 0.157331,
       "stability_ari": null,
-      "future_spend_explained": 0.18617913236982161
+      "future_spend_explained": 0.186179
     },
     {
       "method": "kmeans",
       "groups": 6,
       "unassigned_pct": 0.0,
-      "silhouette": 0.3079566503360746,
-      "stability_ari": 0.898435866967034,
-      "future_spend_explained": 0.23378018154251903
+      "silhouette": 0.307957,
+      "stability_ari": 0.898436,
+      "future_spend_explained": 0.23378
     },
     {
       "method": "gaussian_mixture",
       "groups": 6,
       "unassigned_pct": 0.0,
-      "silhouette": 0.08658443955349403,
-      "stability_ari": 0.6550891455271102,
-      "future_spend_explained": 0.16609327104743551
+      "silhouette": 0.086584,
+      "stability_ari": 0.655089,
+      "future_spend_explained": 0.166093
     },
     {
       "method": "hierarchical",
       "groups": 6,
       "unassigned_pct": 0.0,
-      "silhouette": 0.2379009891929941,
-      "stability_ari": 0.44206536401673635,
-      "future_spend_explained": 0.23861711349413262
+      "silhouette": 0.237901,
+      "stability_ari": 0.442065,
+      "future_spend_explained": 0.238617
     },
     {
       "method": "hdbscan",
       "groups": 2,
-      "unassigned_pct": 33.140376266280754,
-      "silhouette": 0.32598477907817697,
-      "stability_ari": 0.9090350126025755,
-      "future_spend_explained": 0.05022119675488265
+      "unassigned_pct": 33.140376,
+      "silhouette": 0.325985,
+      "stability_ari": 0.909035,
+      "future_spend_explained": 0.050221
     }
   ],
   "kmeans_profile": [
@@ -57,48 +57,48 @@
       "recency_days": 10.0,
       "visits": 22.0,
       "spent": 9986.74,
-      "churn_rate": 0.04905660377358491,
-      "future_spend": 4574.459283018868
+      "churn_rate": 0.049057,
+      "future_spend": 4574.459283
     },
     {
       "customers": 525,
       "recency_days": 55.0,
       "visits": 10.0,
       "spent": 4054.19,
-      "churn_rate": 0.1980952380952381,
-      "future_spend": 968.7806857142857
+      "churn_rate": 0.198095,
+      "future_spend": 968.780686
     },
     {
       "customers": 355,
       "recency_days": 13.0,
       "visits": 7.0,
       "spent": 2169.05,
-      "churn_rate": 0.29577464788732394,
-      "future_spend": 541.9438591549296
+      "churn_rate": 0.295775,
+      "future_spend": 541.943859
     },
     {
       "customers": 801,
       "recency_days": 87.0,
       "visits": 4.0,
       "spent": 1243.29,
-      "churn_rate": 0.4706616729088639,
-      "future_spend": 304.1534831460674
+      "churn_rate": 0.470662,
+      "future_spend": 304.153483
     },
     {
       "customers": 289,
       "recency_days": 21.0,
       "visits": 2.0,
       "spent": 445.32,
-      "churn_rate": 0.45674740484429066,
-      "future_spend": 456.31051903114184
+      "churn_rate": 0.456747,
+      "future_spend": 456.310519
     },
     {
       "customers": 529,
       "recency_days": 113.0,
       "visits": 1.0,
       "spent": 304.1,
-      "churn_rate": 0.6710775047258979,
-      "future_spend": 148.68432892249527
+      "churn_rate": 0.671078,
+      "future_spend": 148.684329
     }
   ]
 }

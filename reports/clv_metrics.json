@@ -3,82 +3,82 @@
   "holdout_end": "2011-12-01",
   "customers": 4502,
   "bg_nbd": {
-    "r": 0.7429241139917656,
-    "alpha": 10.030556693370634,
-    "a": 0.12337543456849455,
-    "b": 5.547655011293367
+    "r": 0.742924,
+    "alpha": 10.030557,
+    "a": 0.123375,
+    "b": 5.547655
   },
   "gamma_gamma": {
-    "p": 2.207794190638279,
-    "q": 3.6232531959596175,
-    "gamma": 486.00152051068915
+    "p": 2.207794,
+    "q": 3.623253,
+    "gamma": 486.001521
   },
   "visits": {
     "actual_total": 9946.0,
-    "bg_nbd_total": 11635.274832859672,
-    "same_pace_total": 20269.707068606498,
-    "bg_nbd_mae": 1.5252116514424607,
-    "same_pace_mae": 2.8691043062405703,
-    "bg_nbd_spearman": 0.604183812651921,
-    "same_pace_spearman": 0.5277074693697346
+    "bg_nbd_total": 11635.274833,
+    "same_pace_total": 20269.707069,
+    "bg_nbd_mae": 1.525212,
+    "same_pace_mae": 2.869104,
+    "bg_nbd_spearman": 0.604184,
+    "same_pace_spearman": 0.527707
   },
   "spend": {
-    "actual_total": 5472910.450000001,
-    "predicted_total": 5561053.618856768,
-    "top_decile_share_model": 0.6226777527485398,
-    "top_decile_share_past_spend": 0.6108931857271663,
-    "top_decile_share_perfect": 0.6999657540532204
+    "actual_total": 5472910.45,
+    "predicted_total": 5561053.618857,
+    "top_decile_share_model": 0.622678,
+    "top_decile_share_past_spend": 0.610893,
+    "top_decile_share_perfect": 0.699966
   },
   "calibration_by_decile": [
     {
       "decile": 1.0,
-      "predicted_visits": 0.4541804898899201,
-      "holdout_visits": 0.31263858093126384
+      "predicted_visits": 0.45418,
+      "holdout_visits": 0.312639
     },
     {
       "decile": 2.0,
-      "predicted_visits": 0.6992905688654811,
-      "holdout_visits": 0.5733333333333334
+      "predicted_visits": 0.699291,
+      "holdout_visits": 0.573333
     },
     {
       "decile": 3.0,
-      "predicted_visits": 0.9502418231889055,
-      "holdout_visits": 0.7844444444444445
+      "predicted_visits": 0.950242,
+      "holdout_visits": 0.784444
     },
     {
       "decile": 4.0,
-      "predicted_visits": 1.1396712423709798,
-      "holdout_visits": 0.7711111111111111
+      "predicted_visits": 1.139671,
+      "holdout_visits": 0.771111
     },
     {
       "decile": 5.0,
-      "predicted_visits": 1.4318929224762278,
-      "holdout_visits": 1.0266666666666666
+      "predicted_visits": 1.431893,
+      "holdout_visits": 1.026667
     },
     {
       "decile": 6.0,
-      "predicted_visits": 1.8868716469341993,
-      "holdout_visits": 1.4111111111111112
+      "predicted_visits": 1.886872,
+      "holdout_visits": 1.411111
     },
     {
       "decile": 7.0,
-      "predicted_visits": 2.334526286982347,
-      "holdout_visits": 1.8066666666666666
+      "predicted_visits": 2.334526,
+      "holdout_visits": 1.806667
     },
     {
       "decile": 8.0,
-      "predicted_visits": 3.0076074796407166,
-      "holdout_visits": 2.3333333333333335
+      "predicted_visits": 3.007607,
+      "holdout_visits": 2.333333
     },
     {
       "decile": 9.0,
-      "predicted_visits": 4.2730599706056696,
-      "holdout_visits": 3.6155555555555554
+      "predicted_visits": 4.27306,
+      "holdout_visits": 3.615556
     },
     {
       "decile": 10.0,
-      "predicted_visits": 9.656356005410819,
-      "holdout_visits": 9.445676274944567
+      "predicted_visits": 9.656356,
+      "holdout_visits": 9.445676
     }
   ]
 }
