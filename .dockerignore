@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+data
+models
+mlruns
+mlflow.db
+reports
+**/__pycache__
+dbt/target
+dbt/logs
