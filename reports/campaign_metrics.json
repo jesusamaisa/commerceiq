@@ -1,5 +1,5 @@
 {
-  "assumptions": {
+  "default_assumptions": {
     "contact_cost": 2.0,
     "margin": 0.3,
     "discount": 0.1,
@@ -7,87 +7,100 @@
     "redemption_rate": 0.5
   },
   "customers": 2764,
-  "contacted_when_expected_profit_positive": 0,
-  "planned_profit": 0.0,
-  "realised_profit": 0.0,
-  "top_10pct": {
+  "contact_everyone_profit": -70800.1389,
+  "top_10pct_profit": {
     "highest_risk": -518.4690499999999,
     "highest_expected_profit": -554.1761,
     "random": -7069.767849638206
   },
-  "contact_everyone": -70800.1389,
-  "sensitivity": [
+  "scenarios": [
     {
       "save_rate": 0.05,
       "discount": 0.05,
-      "profit_top_10pct_by_risk": -490.9559999999999,
-      "profit_top_10pct_by_expected_profit": -504.7661875000001,
-      "profit_contact_everyone": -37402.90275,
-      "best_share": 0.01,
-      "best_profit": -42.0653125
+      "contacted": 0,
+      "planned_profit": 0.0,
+      "realised_profit": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "largest_single_customer": 0.0,
+      "realised_without_largest_customer": 0.0
     },
     {
       "save_rate": 0.05,
       "discount": 0.1,
-      "profit_top_10pct_by_risk": -695.5831500000002,
-      "profit_top_10pct_by_expected_profit": -630.2608499999999,
-      "profit_contact_everyone": -73844.8057,
-      "best_share": 0.01,
-      "best_profit": -55.21330000000001
+      "contacted": 0,
+      "planned_profit": 0.0,
+      "realised_profit": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "largest_single_customer": 0.0,
+      "realised_without_largest_customer": 0.0
     },
     {
       "save_rate": 0.1,
       "discount": 0.05,
-      "profit_top_10pct_by_risk": -269.5633750000001,
-      "profit_top_10pct_by_expected_profit": 28.067875000000086,
-      "profit_contact_everyone": -33597.06925,
-      "best_share": 0.04,
-      "best_profit": 183.70050000000006
+      "contacted": 19,
+      "planned_profit": 11.69006028850901,
+      "realised_profit": 55.9695,
+      "ci_low": -90.533275,
+      "ci_high": 199.82235312499986,
+      "largest_single_customer": 36.7,
+      "realised_without_largest_customer": 19.269499999999994
     },
     {
       "save_rate": 0.1,
       "discount": 0.1,
-      "profit_top_10pct_by_risk": -518.4690499999999,
-      "profit_top_10pct_by_expected_profit": -554.1761,
-      "profit_contact_everyone": -70800.1389,
-      "best_share": 0.01,
-      "best_profit": -39.25975
+      "contacted": 0,
+      "planned_profit": 0.0,
+      "realised_profit": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "largest_single_customer": 0.0,
+      "realised_without_largest_customer": 0.0
     },
     {
       "save_rate": 0.2,
       "discount": 0.05,
-      "profit_top_10pct_by_risk": 173.22187500000007,
-      "profit_top_10pct_by_expected_profit": 3318.5583749999964,
-      "profit_contact_everyone": -25985.40225,
-      "best_share": 0.31,
-      "best_profit": 3489.205624999994
+      "contacted": 646,
+      "planned_profit": 1252.0634351911995,
+      "realised_profit": 3326.7368750000005,
+      "ci_low": 1453.6763843750002,
+      "ci_high": 6044.2572843749995,
+      "largest_single_customer": 988.4875000000001,
+      "realised_without_largest_customer": 2338.2493750000003
     },
     {
       "save_rate": 0.2,
       "discount": 0.1,
-      "profit_top_10pct_by_risk": -164.24085,
-      "profit_top_10pct_by_expected_profit": 186.9566999999999,
-      "profit_contact_everyone": -64710.80530000001,
-      "best_share": 0.060000000000000005,
-      "best_profit": 330.7440499999998
+      "contacted": 16,
+      "planned_profit": 10.780533098124366,
+      "realised_profit": 65.6111,
+      "ci_low": -30.193774999999995,
+      "ci_high": 166.758245,
+      "largest_single_customer": 20.912,
+      "realised_without_largest_customer": 44.699099999999994
     },
     {
       "save_rate": 0.3,
       "discount": 0.05,
-      "profit_top_10pct_by_risk": 616.0071250000001,
-      "profit_top_10pct_by_expected_profit": 5598.295374999999,
-      "profit_contact_everyone": -18373.735250000005,
-      "best_share": 0.6,
-      "best_profit": 8008.94812500001
+      "contacted": 1257,
+      "planned_profit": 4566.2753183607565,
+      "realised_profit": 7741.435875,
+      "ci_low": 4872.090121875,
+      "ci_high": 11864.483246874997,
+      "largest_single_customer": 1483.73125,
+      "realised_without_largest_customer": 6257.704625
     },
     {
       "save_rate": 0.3,
       "discount": 0.1,
-      "profit_top_10pct_by_risk": 189.98734999999985,
-      "profit_top_10pct_by_expected_profit": 1013.9349999999993,
-      "profit_contact_everyone": -58621.47170000001,
-      "best_share": 0.12,
-      "best_profit": 1052.4064999999987
+      "contacted": 340,
+      "planned_profit": 503.96972410142826,
+      "realised_profit": 1028.8766999999996,
+      "ci_low": 495.0742262499994,
+      "ci_high": 1593.5732262499992,
+      "largest_single_customer": 90.87999999999998,
+      "realised_without_largest_customer": 937.9966999999996
     }
   ]
 }
