@@ -1,0 +1,22 @@
+name: commerceiq
+version: "1.0.0"
+config-version: 2
+profile: commerceiq
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+models:
+  commerceiq:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      marketplace:
+        +schema: marketplace
+      retail:
+        +schema: retail

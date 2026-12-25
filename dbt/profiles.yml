@@ -1,0 +1,12 @@
+commerceiq:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5433') | int }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'commerceiq') }}"
+      user: "{{ env_var('POSTGRES_USER', 'commerceiq') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'commerceiq') }}"
+      schema: public
+      threads: 8
