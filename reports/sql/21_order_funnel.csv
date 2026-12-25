@@ -1,0 +1,6 @@
+step,name,orders,pct_of_start,pct_of_previous
+1,purchased,99441,100.0,
+2,approved,99281,99.8,99.8
+3,shipped,97658,98.2,98.4
+4,delivered,96476,97.0,98.8
+5,reviewed,95830,96.4,99.3
