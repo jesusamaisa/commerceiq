@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     model_dir: Path = ROOT / "models"
     report_dir: Path = ROOT / "reports"
     sql_dir: Path = ROOT / "sql"
+    mlflow_uri: str = f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"
 
     @property
     def dsn(self) -> str:
