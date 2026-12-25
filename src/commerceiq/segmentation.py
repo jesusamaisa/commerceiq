@@ -5,8 +5,6 @@ stability (do the same groups come back on resampled data?) and on usefulness (h
 customers' *future* spending do the groups explain?).
 """
 
-import json
-
 import numpy as np
 import pandas as pd
 from sklearn.cluster import HDBSCAN, AgglomerativeClustering, KMeans
@@ -15,7 +13,7 @@ from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import StandardScaler
 
 from commerceiq.churn import SEED, TEST_CUTOFF, load_snapshot
-from commerceiq.config import get_settings
+from commerceiq.reporting import save_report
 
 RFM = ["recency_days", "visits_total", "spend_total"]
 
@@ -129,7 +127,5 @@ def run() -> dict:
         "comparison": rows,
         "kmeans_profile": profile.to_dict("records"),
     }
-    (get_settings().report_dir / "segmentation_metrics.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8", newline="\n"
-    )
+    save_report("segmentation_metrics", report)
     return report

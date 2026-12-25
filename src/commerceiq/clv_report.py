@@ -1,6 +1,5 @@
 """Check the CLV models on a nine-month holdout period."""
 
-import json
 from datetime import date
 
 import numpy as np
@@ -10,6 +9,7 @@ from scipy.stats import spearmanr
 from commerceiq.clv import fit_bg_nbd, fit_gamma_gamma
 from commerceiq.config import get_settings
 from commerceiq.db import read_sql
+from commerceiq.reporting import save_report
 
 CUTOFF, HOLDOUT_END = date(2011, 3, 1), date(2011, 12, 1)
 
@@ -81,7 +81,5 @@ def run() -> dict:
     report["calibration_by_decile"] = (
         calibration.rename_axis("decile").reset_index().astype(float).to_dict("records")
     )
-    (settings.report_dir / "clv_metrics.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8", newline="\n"
-    )
+    save_report("clv_metrics", report)
     return report

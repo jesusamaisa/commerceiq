@@ -5,13 +5,13 @@ replace with its own numbers and confirm with an A/B test. A high churn risk als
 that a customer can be persuaded.
 """
 
-import json
 from dataclasses import asdict, dataclass
 
 import numpy as np
 import pandas as pd
 
 from commerceiq.config import get_settings
+from commerceiq.reporting import save_report
 
 
 @dataclass(frozen=True)
@@ -113,8 +113,6 @@ def run() -> dict:
         },
         "scenarios": scenarios,
     }
-    (settings.report_dir / "campaign_metrics.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8", newline="\n"
-    )
+    save_report("campaign_metrics", report)
     curves.to_csv(settings.report_dir / "campaign_curves.csv", index=False, lineterminator="\n")
     return report

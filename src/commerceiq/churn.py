@@ -4,7 +4,6 @@ Time discipline: a model evaluated at cutoff V only learns from cutoffs whose 90
 window had already ended by V. The test cutoff is used once, after model selection.
 """
 
-import json
 import logging
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -24,6 +23,7 @@ from sklearn.preprocessing import FunctionTransformer, StandardScaler
 from commerceiq.clv import fit_bg_nbd
 from commerceiq.config import get_settings
 from commerceiq.db import read_sql
+from commerceiq.reporting import save_report
 
 log = logging.getLogger(__name__)
 
@@ -312,8 +312,5 @@ def train_and_evaluate() -> dict:
     joblib.dump(artefact, settings.model_dir / "churn.joblib")
     scored = test.assign(churn_probability=adjusted)
     scored.to_pickle(settings.model_dir / "churn_test_scored.pkl")
-    settings.report_dir.mkdir(exist_ok=True)
-    (settings.report_dir / "churn_metrics.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8", newline="\n"
-    )
+    save_report("churn_metrics", report)
     return report

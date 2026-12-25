@@ -1,6 +1,5 @@
 """Forecast daily marketplace orders four weeks ahead and compare methods on rolling origins."""
 
-import json
 import warnings
 from datetime import date
 
@@ -12,6 +11,7 @@ from statsmodels.tsa.statespace.sarimax import SARIMAX
 
 from commerceiq.config import get_settings
 from commerceiq.db import read_sql
+from commerceiq.reporting import save_report
 
 HORIZON = 28
 SEASON = 7
@@ -217,7 +217,5 @@ def run() -> dict:
         "models": table.reset_index().to_dict("records"),
         "interval_80": interval_coverage(results, best),
     }
-    (settings.report_dir / "forecast_metrics.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8", newline="\n"
-    )
+    save_report("forecast_metrics", report)
     return report

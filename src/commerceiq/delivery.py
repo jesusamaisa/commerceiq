@@ -1,13 +1,12 @@
 """How much does a late delivery cost in review score, and do late customers stay away?"""
 
-import json
-
 import numpy as np
 import statsmodels.formula.api as smf
 
 from commerceiq.config import get_settings
 from commerceiq.db import read_sql
 from commerceiq.experiments import two_proportion_test
+from commerceiq.reporting import save_report
 
 QUERY = """
 WITH main_item AS (
@@ -61,9 +60,7 @@ def run() -> dict:
         "score_effect_adjusted": effect(adjusted),
         "return_rate_difference": vars(comparison),
     }
-    (settings.report_dir / "delivery_metrics.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8", newline="\n"
-    )
+    save_report("delivery_metrics", report)
     return report
 
 

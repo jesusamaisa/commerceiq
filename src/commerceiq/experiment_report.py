@@ -4,8 +4,6 @@ No experiment was ever run on these customers. Assignment and treatment effect a
 while the spending behind them is real; that keeps the skew that makes such tests hard.
 """
 
-import json
-
 import numpy as np
 import pandas as pd
 
@@ -17,6 +15,7 @@ from commerceiq.experiments import (
     sample_size_two_proportions,
     welch_test,
 )
+from commerceiq.reporting import save_report
 
 RUNS = 2000
 TRUE_LIFT = 0.10
@@ -73,7 +72,5 @@ def run() -> dict:
             "riskiest_10pct_available": len(riskiest),
         },
     }
-    (settings.report_dir / "experiment_metrics.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8", newline="\n"
-    )
+    save_report("experiment_metrics", report)
     return report
