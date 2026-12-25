@@ -12,7 +12,7 @@ dependencies = [
     "sqlalchemy>=2.0",
     "pydantic-settings>=2.4",
     "python-calamine>=0.3",
-    "scikit-learn>=1.5,<1.14",
+    "scikit-learn>=1.10",
     "lightgbm>=4.5",
     "scipy>=1.14",
     "statsmodels>=0.14",
@@ -55,6 +55,5 @@ select = ["E", "F", "I", "UP", "B", "SIM", "D1"]
 testpaths = ["tests"]
 filterwarnings = [
     "ignore:The 'generic' unit for NumPy timedelta:DeprecationWarning",  # raised inside pandas
-    "ignore:'C' was deprecated:FutureWarning",  # scikit-learn is capped below its removal
 ]
 markers = ["db: needs a running PostgreSQL (docker compose up -d db)"]

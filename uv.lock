@@ -252,7 +252,7 @@ requires-dist = [
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2" },
     { name = "pydantic-settings", specifier = ">=2.4" },
     { name = "python-calamine", specifier = ">=0.3" },
-    { name = "scikit-learn", specifier = ">=1.5,<1.14" },
+    { name = "scikit-learn", specifier = ">=1.10" },
     { name = "scipy", specifier = ">=1.14" },
     { name = "shap", specifier = ">=0.46" },
     { name = "sqlalchemy", specifier = ">=2.0" },
