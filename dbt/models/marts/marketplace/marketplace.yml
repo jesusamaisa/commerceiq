@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+
+  - name: dim_location
+    columns:
+      - name: zip_prefix
+        data_tests: [unique, not_null]
+
+  - name: dim_customers
+    description: One row per person (`customer_unique_id`), not per order-level `customer_id`.
+    columns:
+      - name: customer_unique_id
+        data_tests: [unique, not_null]
+
+  - name: dim_products
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: category
+        data_tests: [not_null]
+
+  - name: dim_sellers
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+
+  - name: fact_orders
+    description: One row per order with items, payments and the latest review rolled up.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_unique_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_customers'), field: customer_unique_id}
+      - name: purchase_date
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_day}
+      - name: review_score
+        data_tests:
+          - accepted_values:
+              arguments: {values: [1, 2, 3, 4, 5], quote: false}
+
+  - name: fact_order_items
+    description: One row per product line in an order.
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('fact_orders'), field: order_id}
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_products'), field: product_id}
+      - name: seller_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_sellers'), field: seller_id}
+
+  - name: fact_payments
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('fact_orders'), field: order_id}
+
+  - name: fact_reviews
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - relationships:
+              arguments: {to: ref('fact_orders'), field: order_id}
