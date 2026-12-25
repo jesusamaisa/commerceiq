@@ -1,3 +1,10 @@
+x-database: &database
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: ${POSTGRES_DB:-commerceiq}
+  POSTGRES_USER: ${POSTGRES_USER:-commerceiq}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-commerceiq}
+
 services:
   db:
     image: postgres:16-alpine
@@ -14,6 +21,38 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
+
+  # Serves the model trained by `commerceiq train`.
+  api:
+    build: { context: ., target: api }
+    environment: *database
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - ./reports:/app/reports:ro
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Optional scheduler: docker compose --profile airflow up
+  airflow:
+    profiles: [airflow]
+    build: { context: ., target: airflow }
+    environment:
+      <<: *database
+      MLFLOW_URI: sqlite:////opt/commerceiq/models/mlflow.db
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/commerceiq/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # No login. The port is bound to this machine only; never publish it like this.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./data:/opt/commerceiq/data:ro
+      - ./models:/opt/commerceiq/models
+      - ./reports:/opt/commerceiq/reports
+    depends_on:
+      db: { condition: service_healthy }
 
 volumes:
   pgdata:
