@@ -1,0 +1,16 @@
+category,on_time_orders,mean_score,unhappy_pct
+office_furniture,1145,3.76,18.5
+fixed_telephony,200,4.06,14.0
+home_confort,353,4.06,14.7
+home_construction,452,4.08,14.8
+audio,305,4.12,14.4
+bed_bath_table,8509,4.14,12.2
+market_place,261,4.16,10.7
+unknown,1282,4.16,13.4
+telephony,3782,4.17,11.0
+air_conditioning,233,4.19,12.0
+furniture_living_room,380,4.19,10.5
+furniture_decor,5820,4.19,11.9
+computers_accessories,6091,4.20,11.4
+kitchen_dining_laundry_garden_furniture,228,4.22,9.2
+construction_tools_lights,223,4.26,7.6
