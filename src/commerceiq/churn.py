@@ -50,6 +50,7 @@ FEATURES = [
 FIRST_CUTOFF = date(2010, 6, 1)
 VALIDATION_CUTOFFS = [date(2010, 12, 1), date(2011, 3, 1), date(2011, 6, 1)]
 TEST_CUTOFF = date(2011, 9, 1)
+BASELINES = ("recency_rule", "bg_nbd")  # yardsticks, never selected for serving
 
 
 class RecencyRule(ClassifierMixin, BaseEstimator):
@@ -230,19 +231,16 @@ class ChurnModel:
     model: BaseEstimator
     name: str
     features: list[str]
-    shift: float
+    train_rate: float
+    monthly_rates: dict[int, float]  # churn rate of the latest training snapshot per month
     trained_until: str
     feature_ranges: dict[str, tuple[float, float]]
+    background: pd.DataFrame  # sample of training rows that explanations are measured against
 
-    def predict(self, frame: pd.DataFrame) -> np.ndarray:
-        """Return seasonally adjusted churn probabilities."""
+    def predict(self, frame: pd.DataFrame, month: int) -> np.ndarray:
+        """Return churn probabilities, adjusted to the season that starts in `month`."""
         raw = self.model.predict_proba(frame[self.features])[:, 1]
-        return apply_shift(raw, self.shift)
-
-
-def same_season_last_year(cutoff: date) -> date:
-    """Return the same calendar date one year earlier."""
-    return cutoff.replace(year=cutoff.year - 1)
+        return apply_shift(raw, seasonal_shift(self.train_rate, self.monthly_rates[month]))
 
 
 def train_and_evaluate() -> dict:
@@ -254,12 +252,17 @@ def train_and_evaluate() -> dict:
     summary = folds.groupby("model")[["roc_auc", "pr_auc", "brier", "lift_at_10"]].mean()
     summary["roc_auc_worst_fold"] = folds.groupby("model")["roc_auc"].min()
     summary = summary.sort_values("roc_auc", ascending=False)
-    best = str(summary.index[0])
+    best = next(name for name in summary.index if name not in BASELINES)
+    if summary.index[0] != best:
+        log.warning("Baseline %s beats every trained model on validation", summary.index[0])
     log.info("Selected %s (mean validation ROC-AUC %.3f)", best, summary.loc[best, "roc_auc"])
 
-    train, test = stack(snapshots, training_cutoffs(TEST_CUTOFF)), snapshots[TEST_CUTOFF]
-    same_season = snapshots[same_season_last_year(TEST_CUTOFF)]["churned"].mean()
-    shift = seasonal_shift(train["churned"].mean(), same_season)
+    train_dates = training_cutoffs(TEST_CUTOFF)
+    train, test = stack(snapshots, train_dates), snapshots[TEST_CUTOFF]
+    # Later cutoffs overwrite earlier ones, so each month keeps its most recent known rate.
+    monthly_rates = {c.month: float(snapshots[c]["churned"].mean()) for c in train_dates}
+    train_rate = float(train["churned"].mean())
+    shift = seasonal_shift(train_rate, monthly_rates[TEST_CUTOFF.month])
 
     # One entry per family; the LightGBM entry is the grid's best on validation.
     best_lgbm = next(name for name in summary.index if name.startswith("lightgbm"))
@@ -297,13 +300,15 @@ def train_and_evaluate() -> dict:
         model=models[best],
         name=best,
         features=FEATURES,
-        shift=shift,
-        trained_until=max(training_cutoffs(TEST_CUTOFF)).isoformat(),
+        train_rate=train_rate,
+        monthly_rates=monthly_rates,
+        trained_until=max(train_dates).isoformat(),
         feature_ranges={
             f: (float(train[f].quantile(0.001)), float(train[f].quantile(0.999))) for f in FEATURES
         },
+        background=train[FEATURES].sample(min(500, len(train)), random_state=SEED),
     )
-    settings.model_dir.mkdir(exist_ok=True)
+    settings.model_dir.mkdir(parents=True, exist_ok=True)
     joblib.dump(artefact, settings.model_dir / "churn.joblib")
     scored = test.assign(churn_probability=adjusted)
     scored.to_pickle(settings.model_dir / "churn_test_scored.pkl")
