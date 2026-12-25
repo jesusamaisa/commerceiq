@@ -65,6 +65,30 @@ def policy_curves(
     return curves
 
 
+def profit_uncertainty(
+    scored: pd.DataFrame, assumptions: CampaignAssumptions, runs: int = 2000, seed: int = 42
+) -> dict[str, float]:
+    """Resample customers to see how much the realised profit depends on a few large ones."""
+    value = quarterly_value(scored)
+    planned = customer_profit(scored["churn_probability"].to_numpy(), value, assumptions)
+    contacted = planned > 0
+    realised = np.where(
+        contacted, customer_profit(scored["churned"].to_numpy(), value, assumptions), 0.0
+    )
+    rng = np.random.default_rng(seed)
+    totals = [realised[rng.integers(0, len(realised), len(realised))].sum() for _ in range(runs)]
+    low, high = np.percentile(totals, [2.5, 97.5])
+    return {
+        "contacted": int(contacted.sum()),
+        "planned_profit": float(planned[contacted].sum()),
+        "realised_profit": float(realised.sum()),
+        "ci_low": float(low),
+        "ci_high": float(high),
+        "largest_single_customer": float(realised.max()),
+        "realised_without_largest_customer": float(realised.sum() - realised.max()),
+    }
+
+
 def run() -> dict:
     """Evaluate the campaign on the test cutoff and save the report."""
     settings = get_settings()
@@ -106,6 +130,8 @@ def run() -> dict:
         },
         "contact_everyone": float(curves["random"].iloc[-1]),
         "sensitivity": sensitivity,
+        "viable_scenario": {"save_rate": 0.20, "discount": 0.05}
+        | profit_uncertainty(scored, CampaignAssumptions(save_rate=0.20, discount=0.05)),
     }
     (settings.report_dir / "campaign_metrics.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8", newline="\n"
