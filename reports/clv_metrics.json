@@ -1,0 +1,84 @@
+{
+  "cutoff": "2011-03-01",
+  "holdout_end": "2011-12-01",
+  "customers": 4502,
+  "bg_nbd": {
+    "r": 0.7429241139917656,
+    "alpha": 10.030556693370634,
+    "a": 0.12337543456849455,
+    "b": 5.547655011293367
+  },
+  "gamma_gamma": {
+    "p": 2.207794190638279,
+    "q": 3.6232531959596175,
+    "gamma": 486.00152051068915
+  },
+  "visits": {
+    "actual_total": 9946.0,
+    "bg_nbd_total": 11635.274832859672,
+    "same_pace_total": 20269.707068606498,
+    "bg_nbd_mae": 1.5252116514424607,
+    "same_pace_mae": 2.8691043062405703,
+    "bg_nbd_spearman": 0.604183812651921,
+    "same_pace_spearman": 0.5277074693697346
+  },
+  "spend": {
+    "actual_total": 5472910.450000001,
+    "predicted_total": 5561053.618856768,
+    "top_decile_share_model": 0.6226777527485398,
+    "top_decile_share_past_spend": 0.6108931857271663,
+    "top_decile_share_perfect": 0.6999657540532204
+  },
+  "calibration_by_decile": [
+    {
+      "decile": 1.0,
+      "predicted_visits": 0.4541804898899201,
+      "holdout_visits": 0.31263858093126384
+    },
+    {
+      "decile": 2.0,
+      "predicted_visits": 0.6992905688654811,
+      "holdout_visits": 0.5733333333333334
+    },
+    {
+      "decile": 3.0,
+      "predicted_visits": 0.9502418231889055,
+      "holdout_visits": 0.7844444444444445
+    },
+    {
+      "decile": 4.0,
+      "predicted_visits": 1.1396712423709798,
+      "holdout_visits": 0.7711111111111111
+    },
+    {
+      "decile": 5.0,
+      "predicted_visits": 1.4318929224762278,
+      "holdout_visits": 1.0266666666666666
+    },
+    {
+      "decile": 6.0,
+      "predicted_visits": 1.8868716469341993,
+      "holdout_visits": 1.4111111111111112
+    },
+    {
+      "decile": 7.0,
+      "predicted_visits": 2.334526286982347,
+      "holdout_visits": 1.8066666666666666
+    },
+    {
+      "decile": 8.0,
+      "predicted_visits": 3.0076074796407166,
+      "holdout_visits": 2.3333333333333335
+    },
+    {
+      "decile": 9.0,
+      "predicted_visits": 4.2730599706056696,
+      "holdout_visits": 3.6155555555555554
+    },
+    {
+      "decile": 10.0,
+      "predicted_visits": 9.656356005410819,
+      "holdout_visits": 9.445676274944567
+    }
+  ]
+}
