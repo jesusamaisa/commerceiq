@@ -95,43 +95,23 @@ def run() -> dict:
     scored = pd.read_pickle(settings.model_dir / "churn_test_scored.pkl")
     base = CampaignAssumptions()
     curves = policy_curves(scored, base)
-    planned = customer_profit(scored["churn_probability"].to_numpy(), quarterly_value(scored), base)
-    chosen = planned > 0
-    realised = customer_profit(scored["churned"].to_numpy(), quarterly_value(scored), base)
-
-    sensitivity = []
-    for save_rate in (0.05, 0.10, 0.20, 0.30):
-        for discount in (0.05, 0.10):
-            scenario = CampaignAssumptions(save_rate=save_rate, discount=discount)
-            curve = policy_curves(scored, scenario)
-            best = curve.loc[curve["highest_expected_profit"].idxmax()]
-            sensitivity.append(
-                {
-                    "save_rate": save_rate,
-                    "discount": discount,
-                    "profit_top_10pct_by_risk": float(curve["highest_risk"].iloc[9]),
-                    "profit_top_10pct_by_expected_profit": float(
-                        curve["highest_expected_profit"].iloc[9]
-                    ),
-                    "profit_contact_everyone": float(curve["random"].iloc[-1]),
-                    "best_share": float(best["share"]),
-                    "best_profit": float(best["highest_expected_profit"]),
-                }
-            )
+    # Every scenario uses the rule that is available beforehand: contact a customer when the
+    # expected profit is positive. Picking the best share afterwards would flatter the result.
+    scenarios = [
+        {"save_rate": save_rate, "discount": discount}
+        | profit_uncertainty(scored, CampaignAssumptions(save_rate=save_rate, discount=discount))
+        for save_rate in (0.05, 0.10, 0.20, 0.30)
+        for discount in (0.05, 0.10)
+    ]
     report = {
-        "assumptions": asdict(base),
+        "default_assumptions": asdict(base),
         "customers": len(scored),
-        "contacted_when_expected_profit_positive": int(chosen.sum()),
-        "planned_profit": float(planned[chosen].sum()),
-        "realised_profit": float(realised[chosen].sum()),
-        "top_10pct": {
+        "contact_everyone_profit": float(curves["random"].iloc[-1]),
+        "top_10pct_profit": {
             k: float(curves[k].iloc[9])
             for k in ("highest_risk", "highest_expected_profit", "random")
         },
-        "contact_everyone": float(curves["random"].iloc[-1]),
-        "sensitivity": sensitivity,
-        "viable_scenario": {"save_rate": 0.20, "discount": 0.05}
-        | profit_uncertainty(scored, CampaignAssumptions(save_rate=0.20, discount=0.05)),
+        "scenarios": scenarios,
     }
     (settings.report_dir / "campaign_metrics.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8", newline="\n"
