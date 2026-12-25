@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Source files loaded as is by `commerceiq ingest`.
+    schema: raw
+    tables:
+      - name: customers
+      - name: orders
+        columns:
+          - name: order_id
+            data_tests: [unique, not_null]
+          - name: order_status
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [created, approved, invoiced, processing, shipped, delivered, canceled, unavailable]
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: products
+      - name: sellers
+      - name: geolocation
+      - name: category_translation
+      - name: online_retail
