@@ -1,0 +1,32 @@
+{
+  "customers": 2764,
+  "note": "Assignment and effect are simulated; spending is real.",
+  "spend_correlation_before_after": 0.7756213800226214,
+  "variance_removed_by_cuped": 0.6015885251481956,
+  "true_lift": 0.1,
+  "power": {
+    "plain": 0.2265,
+    "cuped": 0.489
+  },
+  "false_positive_rate": {
+    "plain": 0.0505,
+    "cuped": 0.0475
+  },
+  "peeking_false_positive_rate": {
+    "1": 0.04865,
+    "2": 0.08135,
+    "5": 0.1417,
+    "10": 0.1932,
+    "20": 0.2523
+  },
+  "retention_test_design": {
+    "return_rate_without_offer": 0.2681159420289855,
+    "customers_per_group_for_points": {
+      "3": 3539,
+      "5": 1300,
+      "7": 676,
+      "10": 340
+    },
+    "riskiest_10pct_available": 276
+  }
+}
