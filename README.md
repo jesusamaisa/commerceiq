@@ -128,6 +128,26 @@ snapshots whose 90-day outcome was already known at V. The test period was used 
 
 ![Calibration](reports/figures/churn_calibration.png)
 
+## From score to decision
+
+Ranking customers by churn risk is not the best way to spend a budget: the riskiest customers are
+often the ones who spend little. Ranking by expected profit does better, *if* the offer works.
+
+| Offer saves | Discount | Customers contacted | Planned profit | Realised profit (95% interval) |
+|---:|---:|---:|---:|---:|
+| 5% | 5% | 0 | – | – |
+| 5% | 10% | 0 | – | – |
+| 10% | 5% | 19 | £12 | £56 (−£91 to £200) |
+| 10% | 10% | 0 | – | – |
+| 20% | 5% | 646 | £1,252 | £3,327 (£1,454 to £6,044) |
+| 20% | 10% | 16 | £11 | £66 (−£30 to £167) |
+| 30% | 5% | 1257 | £4,566 | £7,741 (£4,872 to £11,864) |
+| 30% | 10% | 340 | £504 | £1,029 (£495 to £1,594) |
+
+A customer is contacted when the expected profit is positive, a rule that needs no hindsight. In the
+20% / 5% scenario one customer accounts for £988 of the £3,327. The save rate is an assumption. Measuring a 5-point improvement among the riskiest
+customers would take 1,300 customers per group, and only 276 are in that group today.
+
 ## Data and licence
 
 Code: [MIT](LICENSE). The data is not part of this repository.
