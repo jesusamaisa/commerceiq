@@ -78,6 +78,20 @@ into `data/raw/online_retail_ii`, then run `uv run commerceiq run-all` (about 3 
 
 **Schedule it:** `docker compose --profile airflow up -d airflow`, then open <http://127.0.0.1:8080>.
 
+## Data problems that would have changed the results
+
+- **Double-counted days.** The two sheets of the Online Retail II workbook both contain 1–9 December
+  2010, so 1,088 invoices appear twice. Staging keeps one copy, and a dbt test guards it.
+- **Orders that never happened.** The largest orders are typing errors cancelled minutes later.
+  6,208 sale lines are matched to their cancellation and left out of revenue.
+- **Leakage through cancellations.** Knowing on 1 September that an order will be cancelled in October
+  is knowledge of the future. Features use the cancellation *time*, and a test rewrites the future to
+  prove that they do not change.
+- **Split carts.** A quarter of Olist's "second orders" are placed on the same day as the first.
+  Counting days instead of orders lowers the return rate from 3.1% to 2.2%.
+- **An export that fades out.** Olist's order counts drop to almost zero after 22 August 2018. The
+  forecast stops on 19 August instead of learning a collapse that did not happen.
+
 ## Data and licence
 
 Code: [MIT](LICENSE). The data is not part of this repository.
