@@ -148,6 +148,23 @@ A customer is contacted when the expected profit is positive, a rule that needs 
 20% / 5% scenario one customer accounts for £988 of the £3,327. The save rate is an assumption. Measuring a 5-point improvement among the riskiest
 customers would take 1,300 customers per group, and only 276 are in that group today.
 
+## Other studies
+
+- **Customer lifetime value.** BG/NBD and Gamma-Gamma are implemented from the papers and tested by
+  recovering known parameters. Over a nine-month holdout they predicted 11,635 orders against 9,946
+  actual (+17%); assuming an unchanged pace gives +104%. For picking the top 10% by future revenue
+  the gain over simply ranking by past spend is small (62.3% vs 61.1% of revenue captured).
+- **Segmentation.** K-Means explains 23% of the variance in future spending and is stable on resampled
+  data (ARI 0.90). The hand-written RFM rule explains 19% and can be explained in one sentence.
+  HDBSCAN leaves a third of the customers without a segment.
+- **Forecasting.** Damped exponential smoothing beat seasonal ARIMA, LightGBM and two naive methods.
+- **A/B testing.** On real spending with simulated assignment, CUPED raises the power to detect a 10%
+  lift from 23% to 49%. Checking a running test ten times raises false alarms from 5% to 19%.
+
+| | |
+|---|---|
+| ![Forecast](reports/figures/forecast_backtest.png) | ![Peeking](reports/figures/peeking.png) |
+
 ## Data and licence
 
 Code: [MIT](LICENSE). The data is not part of this repository.
