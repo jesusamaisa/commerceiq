@@ -176,6 +176,41 @@ customers would take 1,300 customers per group, and only 276 are in that group t
 | POST | `/api/v1/campaign/plan` | Whom to contact under your own cost assumptions |
 | GET | `/api/v1/forecast` | Daily order forecast with an 80% interval |
 
+## Project layout
+
+```text
+sql/ddl/                raw tables
+dbt/                    staging, a marketplace mart and a retail mart, 41 data tests
+sql/analysis/           48 business questions, one file each
+sql/features/           churn features and purchase history as of a date
+sql/optimization/       slow and fast versions of the measured queries
+reports/                query results, metrics as JSON, figures
+src/commerceiq/
+  ingest.py db.py       loading with COPY
+  analysis.py benchmark.py   run the queries, compare query plans
+  churn.py explain.py   snapshots over time, model choice, SHAP reasons
+  campaign.py           expected profit, whom to contact
+  clv.py clv_report.py segmentation.py   lifetime value, customer groups
+  forecast.py           rolling backtests
+  delivery.py experiments.py experiment_report.py   late deliveries, A/B tests
+  api.py cli.py         HTTP service, command line
+  synthetic.py          made-up data with the quirks of the real files
+dags/                   monthly Airflow run
+tests/
+```
+
+## Design decisions
+
+- **Features are computed in SQL, as of a date.** The same query builds the training data and the input of the
+  service, so both see a customer in the same way.
+- **Two yardsticks are always in the table**, a recency rule and a model that only knows order dates. A churn model that
+  does not beat them is not worth running, and the training warns about it.
+- **Money instead of accuracy.** The campaign study asks what a contact brings and costs, and says "do not run it" when that
+  is the answer.
+- **One source of numbers.** Every figure and table here comes from a JSON or CSV file that the pipeline writes.
+- **Lifetime value models are written out.** BG/NBD and Gamma-Gamma are about 150 lines and are tested by recovering the
+  parameters of simulated customers.
+
 ## Data and licence
 
 Code: [MIT](LICENSE). The data is not part of this repository.
