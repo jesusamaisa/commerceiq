@@ -8,6 +8,12 @@ An online shop wants to know who its valuable customers are, who is about to lea
 deliveries cost, and how many orders to expect next month. This project answers those questions
 on two real datasets and states how sure each answer is.
 
+**Contents:** [Results](#results) · [Architecture](#architecture) · [Quick start](#quick-start) ·
+[Data problems](#data-problems-that-would-have-changed-the-results) · [SQL](#sql) · [Churn model](#churn-model) ·
+[From score to decision](#from-score-to-decision) · [Other studies](#other-studies) · [API](#api) ·
+[Project layout](#project-layout) · [Design decisions](#design-decisions) · [Tests](#tests) ·
+[Limitations](#limitations) · [Data and licence](#data-and-licence)
+
 ## Results
 
 | Question | Answer | How it was measured |
@@ -210,6 +216,25 @@ tests/
 - **One source of numbers.** Every figure and table here comes from a JSON or CSV file that the pipeline writes.
 - **Lifetime value models are written out.** BG/NBD and Gamma-Gamma are about 150 lines and are tested by recovering the
   parameters of simulated customers.
+
+## Tests
+
+```bash
+uv run pytest -m "not db"   # 40 unit tests
+uv run pytest -m db         # 22 tests that build a separate warehouse from synthetic data
+```
+
+## Limitations
+
+- The nominal 80% forecast interval covered only 59% of the days. Orders fell by half within days in
+  late May 2018, and no method saw it coming. Treat the interval as optimistic.
+- The late-delivery effect is an association with controls, not an experiment.
+- There is one test period of 90 days. The confidence intervals cover sampling noise, not the chance
+  that next year behaves differently.
+- SHAP values split credit between correlated features (visits in 90 days, in 180 days, active months),
+  so single bars should not be over-read.
+- Many Online Retail II customers are wholesalers. The numbers do not transfer to a consumer shop.
+- Nothing monitors the served model after deployment, and there is no public demo yet.
 
 ## Data and licence
 
