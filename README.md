@@ -102,6 +102,32 @@ query plans were read and fixed.
 
 ![Review score by delay](reports/figures/review_by_delay.png)
 
+## Churn model
+
+*Target:* an active customer (order in the last 180 days) places no order in the next 90 days.
+80.6% of the gaps between orders are shorter than 90 days.
+
+*Validation:* monthly snapshots with an expanding window. A model tested at date V only learns from
+snapshots whose 90-day outcome was already known at V. The test period was used once.
+
+| Model | Validation ROC-AUC | Test ROC-AUC | Test Brier | Test lift@10% |
+|---|---:|---:|---:|---:|
+| Recency rule | 0.670 | 0.656 | 0.239 | 1.61 |
+| BG/NBD (order dates only) | 0.763 | 0.752 | 0.197 | 1.88 |
+| Random forest | 0.769 | 0.763 | 0.203 | 1.86 |
+| LightGBM (best of 6) | 0.776 | 0.773 | 0.200 | 1.84 |
+| **Logistic regression (selected)** | **0.780** | 0.767 | 0.197 | 1.86 |
+| **+ seasonal adjustment** | – | 0.767 | **0.191** | 1.86 |
+
+- Logistic regression won on validation and was therefore selected. LightGBM came out 0.006 higher
+  on the test period; switching after seeing that would turn the test set into a validation set.
+- Churn is seasonal: 62% after December, 38% after September. Shifting the log-odds to last year's
+  rate for the same month fixes most of the miscalibration.
+- BG/NBD, which sees nothing but order dates, is only 0.015 behind (95% CI 0.005–0.026). Most of the
+  signal is in when people buy, not in what they buy.
+
+![Calibration](reports/figures/churn_calibration.png)
+
 ## Data and licence
 
 Code: [MIT](LICENSE). The data is not part of this repository.
