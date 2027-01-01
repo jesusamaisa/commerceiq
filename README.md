@@ -43,6 +43,41 @@ score 97% accuracy by predicting that everyone leaves. Olist is used for logisti
 sales forecasting. Online Retail II, a wholesaler with frequent repeat orders, is used for
 everything about customer behaviour.
 
+## Quick start
+
+You need [uv](https://docs.astral.sh/uv/) and Docker.
+
+```bash
+cp .env.example .env
+docker compose up -d db
+uv sync
+```
+
+**Try it with made-up data (no download):**
+
+```bash
+uv run commerceiq synthetic data/synthetic
+uv run commerceiq run-all --raw-dir data/synthetic
+```
+
+**Use the real data:** download [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+into `data/raw/olist` and [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+into `data/raw/online_retail_ii`, then run `uv run commerceiq run-all` (about 3 minutes).
+
+`run-all` runs these steps, and each one is also a command of its own:
+
+| Step | What it does |
+|---|---|
+| `ingest` | Loads the source files into the raw tables |
+| `transform` | Builds staging and marts with dbt and runs the 41 data tests |
+| `analyze` | Runs the 48 queries and saves their results |
+| `train` | Selects, tests and saves the churn model, and logs the run to MLflow |
+| `reports` | Campaign, segments, lifetime value, deliveries, forecast, experiments, and the figures |
+
+**Serve the model:** `docker compose up -d api`, then open <http://127.0.0.1:8000/docs>.
+
+**Schedule it:** `docker compose --profile airflow up -d airflow`, then open <http://127.0.0.1:8080>.
+
 ## Data and licence
 
 Code: [MIT](LICENSE). The data is not part of this repository.
