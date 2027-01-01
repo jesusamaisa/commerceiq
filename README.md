@@ -165,6 +165,17 @@ customers would take 1,300 customers per group, and only 276 are in that group t
 |---|---|
 | ![Forecast](reports/figures/forecast_backtest.png) | ![Peeking](reports/figures/peeking.png) |
 
+## API
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/health` | Model and database status |
+| GET | `/api/v1/model` | What is being served |
+| POST | `/api/v1/churn/predict` | Risk, top three reasons, and a warning for unusual inputs |
+| GET | `/api/v1/customers/{id}/churn` | The same for a customer in the warehouse |
+| POST | `/api/v1/campaign/plan` | Whom to contact under your own cost assumptions |
+| GET | `/api/v1/forecast` | Daily order forecast with an 80% interval |
+
 ## Data and licence
 
 Code: [MIT](LICENSE). The data is not part of this repository.
