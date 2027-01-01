@@ -21,6 +21,28 @@ on two real datasets and states how sure each answer is.
 
 ![Retention by cohort](reports/figures/cohort_retention.png)
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Olist CSV<br/>Online Retail II XLSX] -->|COPY| B[(PostgreSQL<br/>raw)]
+    B --> C[dbt<br/>staging + 2 marts<br/>41 data tests]
+    C --> D[48 SQL analyses]
+    C --> E[Point-in-time<br/>features in SQL]
+    E --> F[Churn model]
+    E --> G[CLV · segments<br/>A/B study]
+    C --> H[Forecast]
+    F --> I[FastAPI]
+    H --> I
+    F -.-> J[MLflow]
+    K[Airflow, monthly] -.-> A
+```
+
+**Why two datasets?** On Olist only 3.1% of customers ever order twice, so a churn model there would
+score 97% accuracy by predicting that everyone leaves. Olist is used for logistics, reviews and
+sales forecasting. Online Retail II, a wholesaler with frequent repeat orders, is used for
+everything about customer behaviour.
+
 ## Data and licence
 
 Code: [MIT](LICENSE). The data is not part of this repository.
