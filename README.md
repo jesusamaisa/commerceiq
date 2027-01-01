@@ -92,6 +92,16 @@ into `data/raw/online_retail_ii`, then run `uv run commerceiq run-all` (about 3 
 - **An export that fades out.** Olist's order counts drop to almost zero after 22 August 2018. The
   forecast stops on 19 August instead of learning a collapse that did not happen.
 
+## SQL
+
+The 48 queries in [`sql/analysis`](sql/analysis) each answer one business question, and
+[their results](reports/sql/README.md) are generated from the warehouse. They cover joins, CTEs,
+window functions, cohort and funnel analysis, gaps and islands, basket analysis, `ROLLUP`,
+`LATERAL` and percentiles. [Three measured optimisations](docs/query-optimization.md) show how
+query plans were read and fixed.
+
+![Review score by delay](reports/figures/review_by_delay.png)
+
 ## Data and licence
 
 Code: [MIT](LICENSE). The data is not part of this repository.
